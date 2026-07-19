@@ -11,9 +11,11 @@ The project was submitted on **05/05/2025** as part of the BSc Cyber Security fi
 
 ## Screenshot Evidence
 
-| Anomaly detection | Feature importance | Confusion matrix |
+| Analyst prioritisation | Feature importance | Confusion matrix |
 | --- | --- | --- |
-| ![Isolation Forest anomaly plot](docs/screenshots/anomaly_plot.png) | ![Random Forest feature importance](docs/screenshots/feature_importance.jpg) | ![Confusion matrix](docs/screenshots/confusion_matrix.jpg) |
+| ![Isolation Forest analyst queue](docs/screenshots/anomaly_plot.png) | ![Random Forest feature importance](docs/screenshots/feature_importance.png) | ![Illustrative confusion matrix](docs/screenshots/confusion_matrix.png) |
+
+All three screenshots are reproducible from `data/sample_user_activity.csv` by running the CLI. The anomaly view is the primary operational output; the supervised plots are explicitly labelled as small synthetic demonstrations rather than performance claims.
 
 ## Employer Review
 
@@ -21,13 +23,15 @@ The project was submitted on **05/05/2025** as part of the BSc Cyber Security fi
 | --- | --- |
 | Target roles | SOC Analyst, Cyber Security Analyst, Detection Analyst, Security Data Analyst |
 | Core skills | Python, pandas, scikit-learn, anomaly detection, insider-threat modelling, security reporting |
-| Security value | Converts user activity such as login counts, file access counts, hour, and day patterns into analyst-reviewable anomaly signals |
-| Project maturity | Academic final project with cleaned GitHub code, sample data, screenshots, tests, and documented limitations |
+| Security value | Converts user activity into a prioritised analyst queue with anomaly scores, relative risk scores, and plain-language contributing factors |
+| Project maturity | Academic final project with reproducible sample data, CLI artifacts, screenshots, tests, model documentation, and explicit operational limitations |
 
 ## What This Project Shows
 
 - How behavioural analytics can support insider-threat detection.
 - How unsupervised learning can flag unusual user sessions.
+- How to rank flagged sessions for analyst review without presenting anomalies as proof of malicious intent.
+- How to add plain-language context explaining which behavioural features contributed to each review item.
 - How supervised learning can identify important behavioural features.
 - How model outputs can be explained visually for analyst review.
 - How to discuss limitations, false positives, ethics, and privacy in security monitoring.
@@ -67,13 +71,25 @@ python -m unittest discover -s tests -v
 The CLI trains a small Isolation Forest model against the sample user-activity data and writes:
 
 - `results/scored_sessions.csv`
+- `results/analyst_review_queue.csv`
 - `results/anomaly_plot.png`
+- `results/feature_importance.png`
+- `results/confusion_matrix.png`
+- `results/run_summary.json`
+
+Example CLI summary:
+
+```text
+Sessions scored: 15
+Sessions requiring analyst review: 3
+Review order: S015, S014, S012
+```
 
 For an example of how the model output can be converted into SOC-style notes, see [docs/SAMPLE_ANALYST_REPORT.md](docs/SAMPLE_ANALYST_REPORT.md).
 
 ## Dataset Note
 
-The original university research discussed the CERT Insider Threat Dataset and simulated behavioural records. This GitHub version uses a small sanitized sample dataset for demonstration. It does not include private university documents, personal information, real employee data, or raw sensitive logs.
+The original university research discussed the CERT Insider Threat Dataset and simulated behavioural records. This GitHub version uses a small sanitized sample dataset for demonstration. The published screenshots are generated from that sample so the repository can be reproduced end to end. It does not include private university documents, personal information, real employee data, or raw sensitive logs.
 
 ## Responsible Use
 

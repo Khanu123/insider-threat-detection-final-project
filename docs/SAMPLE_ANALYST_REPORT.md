@@ -20,7 +20,19 @@ This sample report demonstrates how the model output can be translated into a co
 
 ## Review Findings
 
-The highest-risk sessions show activity outside normal working patterns, including late-hour usage, elevated login counts, high file-access counts, and increased role-risk scores. These signals do not prove malicious activity on their own, but they are useful for prioritising analyst review.
+The reproducible portfolio run flags the following sessions. The relative risk score ranks the review queue; it is not a probability of malicious activity.
+
+| Priority | Session | User | Relative risk | Contributing behavioural signals |
+| --- | --- | --- | ---: | --- |
+| High | S015 | U015 | 100.0 | File-access volume 121; login volume 9; role-risk score 5 |
+| High | S014 | U014 | 90.5 | Email volume 18; file-access volume 53; activity hour 19 |
+| High | S012 | U012 | 84.5 | Email volume 22; file-access volume 44; activity hour 18 |
+
+These signals do not prove malicious activity. They indicate sessions that should be correlated with identity, endpoint, file-sensitivity, change-ticket, and business-context evidence.
+
+## Demonstration Label Check
+
+The synthetic file includes labels for illustration, but Isolation Forest does not use them during training. In this small run, only S015 overlaps the four threat-like labels, while S012 and S014 are flagged despite normal labels. That mismatch is useful evidence of false-positive and false-negative risk; it is why the project presents anomaly detection as a prioritisation aid, not a standalone detection verdict.
 
 ## Analyst Questions
 
@@ -38,4 +50,4 @@ The highest-risk sessions show activity outside normal working patterns, includi
 
 ## Limitations
 
-Anomaly detection should not be used as a standalone disciplinary or legal decision tool. It is best used as a prioritisation layer that helps analysts decide what to investigate first.
+This run is based on 15 synthetic sessions and a configured contamination rate of 0.2. It is not a performance benchmark. Anomaly detection should not be used as a standalone disciplinary, employment, or legal decision tool. It is best used as a prioritisation layer that helps analysts decide what to investigate first.

@@ -20,8 +20,9 @@ Develop a defensive detection workflow that can identify suspicious insider-like
 
 - Isolation Forest for unsupervised anomaly detection.
 - Random Forest for supervised feature-importance analysis.
-- Confusion matrix and feature importance visualisations for evaluation.
-- Analyst-focused reporting to show which sessions require review.
+- Relative risk scoring and robust feature-deviation explanations for analyst triage.
+- Confusion matrix and feature importance visualisations labelled with their small-sample limitations.
+- Analyst-focused outputs including a sorted review queue, run summary, and reproducible screenshots.
 
 ## Portfolio Version
 
