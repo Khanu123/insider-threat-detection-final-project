@@ -28,7 +28,7 @@ def plot_anomalies(scored_data, output_path):
     review_mask = scored_data["anomaly"].eq(-1)
     review_data = scored_data.loc[review_mask].sort_values("risk_score")
 
-    figure = plt.figure(figsize=(13.2, 8.0), facecolor="white")
+    figure = plt.figure(figsize=(12.8, 7.2), facecolor="white")
     grid = figure.add_gridspec(2, 1, height_ratios=[2.2, 1.0], hspace=0.42)
     score_axis = figure.add_subplot(grid[0])
     queue_axis = figure.add_subplot(grid[1])
@@ -101,7 +101,7 @@ def plot_anomalies(scored_data, output_path):
         )
         queue_axis.set_yticks(queue_positions)
         queue_axis.set_yticklabels(queue_labels, weight="bold")
-        queue_axis.set_xlim(0, 115)
+        queue_axis.set_xlim(0, 100)
         queue_axis.set_xlabel("Relative analyst-priority score (0-100)")
         queue_axis.set_title("Prioritised analyst review queue", loc="left", color=NAVY, weight="bold")
         queue_axis.grid(axis="x", color=LIGHT, linewidth=0.8)
@@ -109,12 +109,13 @@ def plot_anomalies(scored_data, output_path):
         for bar, (_, row) in zip(bars, review_data.iterrows()):
             factors = str(row["risk_factors"]).replace("; ", " | ")
             queue_axis.text(
-                min(float(row["risk_score"]) + 2, 103),
+                2,
                 bar.get_y() + bar.get_height() / 2,
                 factors,
                 va="center",
-                fontsize=8.2,
-                color=GRAY,
+                fontsize=8.1,
+                color="white",
+                weight="bold",
             )
 
     review_count = int(review_mask.sum())
@@ -142,8 +143,8 @@ def plot_anomalies(scored_data, output_path):
         fontsize=8.5,
         color=GRAY,
     )
-    figure.subplots_adjust(left=0.075, right=0.94, bottom=0.09, top=0.88)
-    figure.savefig(output_path, dpi=160, bbox_inches="tight")
+    figure.subplots_adjust(left=0.075, right=0.95, bottom=0.1, top=0.86)
+    figure.savefig(output_path, dpi=160, facecolor="white")
     plt.close(figure)
     return output_path
 
