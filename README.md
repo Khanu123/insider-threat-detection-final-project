@@ -1,7 +1,5 @@
 # Insider Threat Detection Final Project
 
-![Project](https://img.shields.io/badge/Project-University%20Final%20Project-blue)
-![Focus](https://img.shields.io/badge/Focus-Insider%20Threat%20Detection-green)
 ![Methods](https://img.shields.io/badge/ML-Isolation%20Forest%20%7C%20Random%20Forest-orange)
 ![Status](https://img.shields.io/badge/Submitted-05%2F05%2F2025-brightgreen)
 
@@ -15,11 +13,10 @@ The project was submitted on **05/05/2025** as part of the BSc Cyber Security fi
 | --- | --- | --- |
 | ![Isolation Forest anomaly plot](docs/screenshots/anomaly_plot.png) | ![Random Forest feature importance](docs/screenshots/feature_importance.jpg) | ![Confusion matrix](docs/screenshots/confusion_matrix.jpg) |
 
-## Employer Review
+## At a glance
 
 | Area | Evidence |
 | --- | --- |
-| Target roles | SOC Analyst, Cyber Security Analyst, Detection Analyst, Security Data Analyst |
 | Core skills | Python, pandas, scikit-learn, anomaly detection, insider-threat modelling, security reporting |
 | Security value | Converts user activity such as login counts, file access counts, hour, and day patterns into analyst-reviewable anomaly signals |
 | Project maturity | Academic final project with cleaned GitHub code, sample data, screenshots, tests, and documented limitations |
