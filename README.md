@@ -2,6 +2,8 @@
 
 ![Methods](https://img.shields.io/badge/ML-Isolation%20Forest%20%7C%20Random%20Forest-orange)
 ![Status](https://img.shields.io/badge/Submitted-05%2F05%2F2025-brightgreen)
+[![CI](https://github.com/Khanu123/insider-threat-detection-final-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Khanu123/insider-threat-detection-final-project/actions/workflows/ci.yml)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 University final-year cybersecurity project focused on detecting insider-threat behaviour from user activity patterns using machine learning.
 
@@ -12,14 +14,6 @@ The project was submitted on **05/05/2025** as part of the BSc Cyber Security fi
 | Anomaly detection | Feature importance | Confusion matrix |
 | --- | --- | --- |
 | ![Isolation Forest anomaly plot](docs/screenshots/anomaly_plot.png) | ![Random Forest feature importance](docs/screenshots/feature_importance.jpg) | ![Confusion matrix](docs/screenshots/confusion_matrix.jpg) |
-
-## At a glance
-
-| Area | Evidence |
-| --- | --- |
-| Core skills | Python, pandas, scikit-learn, anomaly detection, insider-threat modelling, security reporting |
-| Security value | Converts user activity such as login counts, file access counts, hour, and day patterns into analyst-reviewable anomaly signals |
-| Project maturity | Academic final project with cleaned GitHub code, sample data, screenshots, tests, and documented limitations |
 
 ## What This Project Shows
 
